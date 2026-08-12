@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trisha Business Hub</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f6f9;color:#172033}
+.top{height:64px;background:#172554;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 22px}
+.brand{font-size:21px;font-weight:700}.wrap{display:flex;min-height:calc(100vh - 64px)}
+.side{width:245px;background:#0f172a;color:#cbd5e1;padding:15px}.side button{width:100%;background:transparent;border:0;color:#cbd5e1;text-align:left;padding:11px;border-radius:8px;cursor:pointer;margin:2px 0}.side button:hover,.side button.active{background:#1e293b;color:white}
+.main{flex:1;padding:22px}.page{display:none}.page.active{display:block}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.card{background:white;padding:18px;border-radius:12px;box-shadow:0 2px 10px #0000000d}.num{font-size:26px;font-weight:700;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.panel{background:white;border-radius:12px;padding:18px;margin-top:16px;box-shadow:0 2px 10px #0000000d}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d7dce5;border-radius:7px;margin:5px 0 12px}label{font-size:13px;font-weight:600}button.primary{background:#2563eb;color:white;border:0;padding:10px 15px;border-radius:7px;cursor:pointer}button.secondary{background:#e2e8f0;border:0;padding:10px 15px;border-radius:7px;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:white}th,td{padding:11px;border-bottom:1px solid #e5e7eb;text-align:left;font-size:13px}th{background:#f8fafc}.badge{padding:4px 8px;border-radius:20px;font-size:11px;background:#dcfce7;color:#166534}.pending{background:#fef3c7;color:#92400e}
+h1{margin:0 0 5px}.muted{color:#64748b;font-size:13px}.toast{position:fixed;right:20px;bottom:20px;background:#111827;color:white;padding:12px 16px;border-radius:8px;display:none}
+@media(max-width:800px){.side{width:190px}.main{padding:12px}}
+</style></head>
+<body>
+<div class="top"><div class="brand">Trisha Business Hub</div><div>Super Admin ▾</div></div>
+<div class="wrap">
+<aside class="side">
+<button class="active" onclick="show('dashboard',this)">📊 Dashboard</button>
+<button onclick="show('businesses',this)">🏢 Businesses</button>
+<button onclick="show('employees',this)">👥 Employees</button>
+<button onclick="show('joining',this)">📝 Joining / KYC</button>
+<button onclick="show('attendance',this)">🕘 Attendance</button>
+<button onclick="show('payroll',this)">💰 Payroll</button>
+<button onclick="show('salary',this)">🧾 Salary Slip</button>
+<button onclick="show('cash',this)">💵 Cash & Bank</button>
+<button onclick="show('services',this)">🧑‍💻 Services / Customers</button>
+<button onclick="show('tasks',this)">✅ Tasks & Daily Reports</button>
+<button onclick="show('expenses',this)">📉 Expenses</button>
+<button onclick="show('reports',this)">📈 Reports</button>
+</aside>
+<main class="main">
+<section id="dashboard" class="page active"><h1>Dashboard</h1><div class="muted">Complete multi-business management</div>
+<div class="cards" style="margin-top:16px"><div class="card">Businesses<div class="num">4</div></div><div class="card">Employees<div class="num">18</div></div><div class="card">Pending Approvals<div class="num">3</div></div><div class="card">Cash Balance<div class="num">₹42,850</div></div><div class="card">Bank Balance<div class="num">₹1,24,600</div></div><div class="card">This Month Profit<div class="num">₹38,420</div></div></div>
+<div class="panel"><h3>Approval Flow</h3><p>Self Register / Admin Add → Reporting Manager Verification → Business Manager Verification → <b>Super Admin Final Approval</b> → Active Employee</p></div>
+</section>
+
+<section id="businesses" class="page"><h1>Businesses</h1><div class="panel"><div class="grid"><div><label>Business Name</label><input id="bn" placeholder="e.g. SS Enterprises"></div><div><label>Business Type</label><input placeholder="Digital Seva / Trading / Service"></div></div><button class="primary" onclick="addBusiness()">+ Add Business</button></div><div class="panel"><table><thead><tr><th>Business</th><th>Manager</th><th>Status</th></tr></thead><tbody id="bt"><tr><td>SS Enterprises - Digital Seva Portal</td><td>Not Assigned</td><td><span class="badge">Active</span></td></tr></tbody></table></div></section>
+
+<section id="employees" class="page"><h1>Employees</h1><div class="panel"><button class="primary" onclick="show('joining')">+ New Employee / Joining</button><button class="secondary" style="margin-left:8px" onclick="toast('Self-registration link generated')">Self Registration Link</button></div><div class="panel"><table><thead><tr><th>Employee</th><th>Designation</th><th>Reporting Manager</th><th>Business</th><th>Approval</th></tr></thead><tbody id="et"><tr><td>Vishal Kumar</td><td>Digital Service Executive</td><td>Rahul Manager</td><td>SS Enterprises</td><td><span class="badge">Active</span></td></tr><tr><td>Alankrita Kumar</td><td>Pending Assignment</td><td>—</td><td>—</td><td><span class="badge pending">Pending</span></td></tr></tbody></table></div></section>
+
+<section id="joining" class="page"><h1>Employee Joining</h1><div class="panel"><div class="grid"><div><label>Full Name</label><input id="en" placeholder="Employee name"></div><div><label>Mobile</label><input id="em" placeholder="10 digit mobile"></div><div><label>Joining Date</label><input type="date" id="ed"></div><div><label>Designation</label><select id="des"><option>Digital Service Executive</option><option>Business Manager</option><option>Reporting Manager</option><option>Accountant</option><option>Sales Executive</option><option>Field Executive</option><option>Office Staff</option></select></div><div><label>Reporting Manager</label><select id="rm"><option>Rahul Manager</option><option>Neha Manager</option></select></div><div><label>Business</label><select id="eb"><option>SS Enterprises - Digital Seva Portal</option><option>Trisha Building Material</option><option>Trisha Events & Packaging</option></select></div><div><label>Aadhaar / KYC</label><input placeholder="KYC reference"></div><div><label>PAN</label><input placeholder="PAN number"></div><div><label>Bank Account</label><input placeholder="Account number"></div><div><label>IFSC</label><input placeholder="IFSC"></div></div><label>Documents</label><input type="file" multiple><br><button class="primary" onclick="submitEmployee()">Submit for Verification</button><p class="muted">Joining, designation and business can be assigned separately. Final activation requires Super Admin approval.</p></div></section>
+
+<section id="attendance" class="page"><h1>Attendance</h1><div class="panel"><div class="grid"><div><label>Employee</label><select><option>Vishal Kumar</option><option>Alankrita Kumar</option></select></div><div><label>Date</label><input type="date"></div><div><label>Status</label><select><option>Present</option><option>Absent</option><option>Half Day</option><option>Leave</option></select></div></div><button class="primary" onclick="toast('Attendance saved')">Save Attendance</button></div></section>
+
+<section id="payroll" class="page"><h1>Payroll</h1><div class="panel"><div class="grid"><div><label>Employee ▼</label><select id="pe" onchange="loadPay()"><option>Vishal Kumar</option><option>Alankrita Kumar</option></select></div><div><label>Salary Month</label><input type="month"></div><div><label>Basic Salary</label><input id="basic" value="8000"></div><div><label>Incentive / Commission</label><input value="0"></div><div><label>Overtime</label><input value="0"></div><div><label>Advance / Deduction</label><input value="0"></div></div><button class="primary" onclick="toast('Payroll saved successfully')">Save Payroll</button></div></section>
+
+<section id="salary" class="page"><h1>Salary Slip</h1><div class="panel"><div class="grid"><div><label>Employee ▼</label><select><option>Vishal Kumar</option><option>Alankrita Kumar</option></select></div><div><label>Salary Month</label><input type="month"></div></div><div class="panel"><b>Employee:</b> Vishal Kumar &nbsp; | &nbsp; <b>Designation:</b> Digital Service Executive &nbsp; | &nbsp; <b>Business:</b> SS Enterprises</div><button class="primary" onclick="toast('Salary slip generated')">Generate Salary Slip PDF</button></div></section>
+
+<section id="cash" class="page"><h1>Cash & Bank</h1><div class="cards"><div class="card">Cash Balance<div class="num">₹42,850</div><small>Deposit reminder if cash exceeds ₹1,000</small></div><div class="card">Bank Balance<div class="num">₹1,24,600</div></div><div class="card">Digital Seva Balance<div class="num">₹18,400</div></div><div class="card">DigiPay / AEPS Cash<div class="num">₹9,250</div></div></div></section>
+
+<section id="services" class="page"><h1>Services & Customers</h1><div class="panel"><div class="grid"><input placeholder="Customer Name"><input placeholder="Mobile"><select><option>AEPS</option><option>PAN</option><option>Aadhaar</option><option>Certificate</option><option>Insurance</option><option>Recharge / Bill Payment</option></select><input placeholder="Amount"></div><button class="primary" onclick="toast('Service entry saved')">Save Service</button></div></section>
+
+<section id="tasks" class="page"><h1>Tasks & Daily Reports</h1><div class="panel"><div class="grid"><input placeholder="Task"><select><option>Vishal Kumar</option><option>Alankrita Kumar</option></select><select><option>High</option><option>Medium</option><option>Low</option></select></div><button class="primary" onclick="toast('Task assigned')">Assign Task</button></div><div class="panel"><h3>Daily Report</h3><textarea rows="5" placeholder="Work completed, customers, cash, pending work, issues..."></textarea><button class="primary" onclick="toast('Daily report submitted')">Submit Report</button></div></section>
+
+<section id="expenses" class="page"><h1>Expenses</h1><div class="panel"><div class="grid"><input placeholder="Expense title"><select><option>Office Expense</option><option>Travel</option><option>Salary</option><option>Purchase</option><option>Maintenance</option><option>Other</option></select><input placeholder="Amount" type="number"></div><button class="primary" onclick="toast('Expense saved')">Save Expense</button></div></section>
+
+<section id="reports" class="page"><h1>Reports</h1><div class="cards"><div class="card">Sales Report</div><div class="card">Expense Report</div><div class="card">Profit Report</div><div class="card">Cash Report</div><div class="card">Attendance Report</div><div class="card">Payroll Report</div><div class="card">Employee Performance</div><div class="card">Business-wise Report</div></div></section>
+</main></div><div id="toast" class="toast"></div>
+<script>
+function show(id,btn){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.side button').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active')}
+function toast(s){let x=document.getElementById('toast');x.textContent=s;x.style.display='block';setTimeout(()=>x.style.display='none',2200)}
+function addBusiness(){let n=document.getElementById('bn').value||'New Business';document.getElementById('bt').insertAdjacentHTML('beforeend',`<tr><td>${n}</td><td>Not Assigned</td><td><span class="badge">Active</span></td></tr>`);toast('Business added')}
+function submitEmployee(){let n=document.getElementById('en').value||'New Employee';let d=document.getElementById('des').value, m=document.getElementById('rm').value,b=document.getElementById('eb').value;document.getElementById('et').insertAdjacentHTML('beforeend',`<tr><td>${n}</td><td>${d}</td><td>${m}</td><td>${b}</td><td><span class="badge pending">Pending Final Approval</span></td></tr>`);toast('Employee submitted for Super Admin approval')}
+function loadPay(){toast('Employee salary profile loaded')}
+</script></body></html>
